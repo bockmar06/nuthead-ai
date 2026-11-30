@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://bewegtbild-bock.de/nuthead">
+  <a href="https://bewegtbild-bock.de/nuthead-ai">
     <img alt="Nuthead AI Website" src="https://img.shields.io/badge/Website-Nuthead%20AI-c65a2a">
   </a>
   <a href="https://bewegtbild-bock.de/nuthead-ai/downloads/files/nuthead-ai.dmg">
@@ -19,10 +19,7 @@
 </p>
 
 <p align="center">
-  <a href="https://bewegtbild-bock.de/nuthead">Produktseite</a> ·
-  <a href="https://bewegtbild-bock.de/nuthead-ai.html">Website</a> ·
-  <a href="https://bewegtbild-bock.de/nuthead-ai/downloads/files/nuthead-ai.dmg">Nuthead AI herunterladen</a> ·
-  <a href="https://github.com/bockmar06/homebrew-tap">Homebrew &amp; MCP-Setup</a>
+  <a href="https://bewegtbild-bock.de/nuthead-ai.html">Website</a> 
 </p>
 
 Nuthead AI ist eine macOS-App für wiederholbare Videoproduktions-Workflows. Wähle einen vorgebauten Ablauf, füge deine Medien hinzu und lasse Nuthead AI die passenden Verarbeitungs-, Synchronisations- und Schnittschritte koordinieren.
@@ -36,7 +33,7 @@ brew tap bockmar06/tap
 brew install --cask nuthead-ai
 ```
 
-Oder lade die App direkt herunter: **[Nuthead AI für macOS herunterladen (.dmg)](https://bewegtbild-bock.de/nuthead-ai/downloads/files/nuthead-ai.dmg)**.
+Oder lade die App direkt herunter: **[Nuthead AI für macOS herunterladen](https://bewegtbild-bock.de/nuthead-ai/download)**.
 
 Die aktuelle Cask-Version und Download-Informationen findest du in der [Homebrew-Cask-Definition](https://github.com/bockmar06/homebrew-tap/blob/main/Casks/nuthead-ai.rb).
 
