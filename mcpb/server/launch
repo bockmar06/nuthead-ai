@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+
+app='/Applications/Nuthead AI.app/Contents/MacOS/nuthead-ai-pro'
+if [ ! -x "$app" ]; then
+    printf '%s\n' 'Install Nuthead AI in Applications: https://bewegtbild-bock.de/nuthead-ai/installation/' >&2
+    exit 1
+fi
+
+exec "$app" --mcp-stdio

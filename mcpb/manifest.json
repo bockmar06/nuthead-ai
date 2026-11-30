@@ -1,0 +1,259 @@
+{
+  "manifest_version": "0.3",
+  "name": "nuthead-ai",
+  "display_name": "Nuthead AI",
+  "version": "8.0.22",
+  "description": "Local macOS MCP server for A-roll rough cuts, B-roll matching and video workflows.",
+  "long_description": "Requires Nuthead AI in Applications on an Apple Silicon Mac running macOS 26 or later. Open the app before using the integration. The bundle connects the MCP client to the installed app.",
+  "author": {
+    "name": "Mario Bock",
+    "url": "https://bewegtbild-bock.de/nuthead-ai/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bockmar06/nuthead-ai"
+  },
+  "homepage": "https://bewegtbild-bock.de/nuthead-ai/",
+  "documentation": "https://bewegtbild-bock.de/nuthead-ai/en/mcp/",
+  "icon": "icon.png",
+  "server": {
+    "type": "binary",
+    "entry_point": "server/launch",
+    "mcp_config": {
+      "command": "${__dirname}/server/launch"
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "darwin"
+    ]
+  },
+  "keywords": [
+    "video editing",
+    "a-roll",
+    "b-roll",
+    "rough cut",
+    "macos"
+  ],
+  "tools": [
+    {
+      "name": "nuthead_status",
+      "description": "Overview: app version, settings, bundled tools, queue counts, AI routing for this session (who does AI steps). Call first."
+    },
+    {
+      "name": "nuthead_list_jobs",
+      "description": "Jobs and finished projects in queue order with status, progress, result paths and pending AI tasks."
+    },
+    {
+      "name": "nuthead_get_job",
+      "description": "One job: status, stage, message, progress, ETA, result paths, AI route and pending AI task."
+    },
+    {
+      "name": "nuthead_wait_for_job",
+      "description": "Waits (long poll, max 50 s) until the job's status or stage changes or it needs an AI task from you, then returns the job. Call in a loop until done/error/cancelled; on aiTaskPending do nuthead_next_ai_task."
+    },
+    {
+      "name": "nuthead_queue_control",
+      "description": "Pauses or resumes the whole queue (running B-roll and compression jobs are suspended)."
+    },
+    {
+      "name": "nuthead_job_control",
+      "description": "cancel (queued: removed; running: stopped, work is lost), enable/disable a queued job, move it up/down in the queue."
+    },
+    {
+      "name": "nuthead_get_job_config",
+      "description": "Configuration of a queued job; `editable` holds its options in the fields of the start tool, for nuthead_update_queued_job."
+    },
+    {
+      "name": "nuthead_update_queued_job",
+      "description": "Changes options of a queued A-roll or B-roll job: `changes` uses the fields of nuthead_shorten_aroll resp. nuthead_select_broll/nuthead_sync_broll (see `editable` of nuthead_get_job_config); only the given fields change, everything is checked like a new job."
+    },
+    {
+      "name": "nuthead_get_settings",
+      "description": "App settings: offline, updateChecks, hybrid (AI allowed), debug, exportTarget (finalcut|resolve|premiere), mcpEnabled."
+    },
+    {
+      "name": "nuthead_set_settings",
+      "description": "Changes app settings. Tightening (offline on, hybrid off, MCP off) applies at once; offline on or MCP off ends this connection. Loosening privacy (hybrid on, update checks on) needs confirm: true AND the user's approval in a Nuthead dialog (returns an operationId while the dialog is open)."
+    },
+    {
+      "name": "nuthead_get_aroll_defaults",
+      "description": "Defaults used when nuthead_shorten_aroll leaves options out (the user's last choices on the A-roll screen)."
+    },
+    {
+      "name": "nuthead_set_aroll_defaults",
+      "description": "Changes A-roll defaults (only the given fields)."
+    },
+    {
+      "name": "nuthead_get_broll_preferences",
+      "description": "Saved B-roll defaults: filters, LUT rules, timeline format, passage selection."
+    },
+    {
+      "name": "nuthead_set_broll_preferences",
+      "description": "Changes saved B-roll defaults (only the given top-level fields; same field names as nuthead_get_broll_preferences returns)."
+    },
+    {
+      "name": "nuthead_list_luts",
+      "description": "LUT files (.cube) installed for Final Cut and found by Nuthead."
+    },
+    {
+      "name": "nuthead_ai_status",
+      "description": "AI CLIs installed/signed in (Claude Code, Codex, Antigravity), the linked one, and who does AI steps for jobs you start. May take ~10 s."
+    },
+    {
+      "name": "nuthead_ai_link",
+      "description": "Checks a provider with a tiny live request and links it as Nuthead's AI (for jobs started in the app)."
+    },
+    {
+      "name": "nuthead_ai_unlink",
+      "description": "Removes the link to the AI CLI."
+    },
+    {
+      "name": "nuthead_ai_login",
+      "description": "Opens the provider's own sign-in (a Terminal or browser window on the user's Mac)."
+    },
+    {
+      "name": "nuthead_ai_install",
+      "description": "Downloads and runs Google's installer for the Antigravity CLI (agy). Needs confirm: true and the user's approval in a Nuthead dialog."
+    },
+    {
+      "name": "nuthead_ai_refresh_config",
+      "description": "Downloads Nuthead's signed AI model configuration."
+    },
+    {
+      "name": "nuthead_ai_import_config",
+      "description": "Imports a signed AI model configuration file (.json)."
+    },
+    {
+      "name": "nuthead_check_update",
+      "description": "Checks the website for a newer Nuthead version (off when offline or update checks are off)."
+    },
+    {
+      "name": "nuthead_probe_media",
+      "description": "Duration, format, frame rate, color space, timecode of media files. Thumbnails (image content) only with hybrid on and allowUpload: true (ask the user)."
+    },
+    {
+      "name": "nuthead_list_folder_media",
+      "description": "Video files of a folder with duration, size, orientation, ratio, fps, color space, and whether the saved B-roll filters with the given ones on top keep them (as a B-roll job would). Use it for criteria the built-in filters cannot express, then pass the chosen files as sources."
+    },
+    {
+      "name": "nuthead_shorten_aroll",
+      "description": "Queues an A-roll job: transcribes the clip locally, removes pauses, failed takes and repetitions, writes the project for the editing app. Only paths is needed; options default to the user's A-roll defaults. Returns the jobId at once; then loop nuthead_wait_for_job (and do AI tasks)."
+    },
+    {
+      "name": "nuthead_estimate",
+      "description": "Estimated processing seconds learned on this Mac. kind aroll: paths (+mode); broll: sources (+filters, target); shrink: sources."
+    },
+    {
+      "name": "nuthead_select_broll",
+      "description": "Queues a B-roll selection: analyses the sources and builds a project with the usable passages (no AI). Returns the jobId at once."
+    },
+    {
+      "name": "nuthead_sync_broll",
+      "description": "Queues a B-roll sync: selects passages and places them where they fit the spoken sentences of an A-roll project (target.projectId, may still be queued/running) or an audio file (target.audioPath). Needs allowUpload: true and hybrid on."
+    },
+    {
+      "name": "nuthead_shorten_and_sync",
+      "description": "One request for both: queues the A-roll job and a B-roll sync job that waits for it and uses its result. Returns both jobIds; then loop nuthead_wait_for_job on the sync job - it also reports the A-roll job's AI task (aiTaskJobId) - until it is done."
+    },
+    {
+      "name": "nuthead_shrink_scan",
+      "description": "Reads metadata of all videos in the sources (codec, size, log profile hints) before compressing."
+    },
+    {
+      "name": "nuthead_shrink_preview",
+      "description": "Before/after still of a clip with a LUT/grade as image content. Needs hybrid on and allowUpload: true."
+    },
+    {
+      "name": "nuthead_shrink_start",
+      "description": "Queues compression. REPLACES THE ORIGINAL FILES: each original goes to the Trash when the drive has one, otherwise it stays as Original_<name>. Needs confirmReplaceOriginals: true and the user's approval in a Nuthead dialog. Clips without decision (state auto) are analysed; detected log footage waits for review (nuthead_shrink_review)."
+    },
+    {
+      "name": "nuthead_shrink_review",
+      "description": "For a compression job in stage shrink_review: list the clips waiting (action list) or decide: grade (changes), approve, keep_original, not_log, pause, resume."
+    },
+    {
+      "name": "nuthead_shrink_resume",
+      "description": "Queues a paused or failed compression job again."
+    },
+    {
+      "name": "nuthead_shrink_originals",
+      "description": "Number and size of originals kept as Original_<name> by a compression job."
+    },
+    {
+      "name": "nuthead_shrink_delete_originals",
+      "description": "Moves the kept originals of a compression job to the Trash (deletes permanently where no Trash exists). Needs confirm: true and the user's approval in a Nuthead dialog."
+    },
+    {
+      "name": "nuthead_delete_files",
+      "description": "PERMANENTLY deletes video files. Two steps: call without confirmToken to get a summary and a token, show the list to the user; the call with the same paths and the token (valid 2 min) asks the user in a Nuthead dialog."
+    },
+    {
+      "name": "nuthead_get_transcript",
+      "description": "Numbered sentences of a finished A-roll project with the kept text (kept) per sentence, and the revision for nuthead_apply_transcript. Needs hybrid on."
+    },
+    {
+      "name": "nuthead_propose_transcript",
+      "description": "AI proposal for a finished project's transcript (which sentences/words to keep). With aiRoute auto/calling_model you do it via nuthead_next_ai_task; returns an operationId for the proposal."
+    },
+    {
+      "name": "nuthead_apply_transcript",
+      "description": "Re-exports a finished project with the given kept text per sentence (sentence order kept). Writes a new project file."
+    },
+    {
+      "name": "nuthead_get_export_path",
+      "description": "Path of a finished project's file for an editing app (made on demand)."
+    },
+    {
+      "name": "nuthead_open_project_export",
+      "description": "Opens a finished project in the editing app of the settings."
+    },
+    {
+      "name": "nuthead_reveal_project_export",
+      "description": "Shows a finished project's file in the Finder."
+    },
+    {
+      "name": "nuthead_copy_export",
+      "description": "Copies a finished project's Final Cut file to a destination."
+    },
+    {
+      "name": "nuthead_get_project_format",
+      "description": "Timeline format of a finished A-roll project (width, height, fps, color space)."
+    },
+    {
+      "name": "nuthead_rename_project",
+      "description": "Renames a project in the list."
+    },
+    {
+      "name": "nuthead_remove_project",
+      "description": "Removes a finished project from the list (files stay on disk); undo within 10 s with nuthead_undo_remove_project. Needs confirm: true."
+    },
+    {
+      "name": "nuthead_undo_remove_project",
+      "description": "Restores a project removed less than 10 s ago."
+    },
+    {
+      "name": "nuthead_clear_finished",
+      "description": "Removes all finished/failed projects from the list (files stay on disk). Needs confirm: true and the user's approval in a Nuthead dialog."
+    },
+    {
+      "name": "nuthead_next_ai_task",
+      "description": "Hands you the next AI step of a job you started in this session (shorten a numbered transcript, or match attached B-roll stills to sentences) with exact instructions. Do it yourself and submit with nuthead_submit_ai_result. Waits up to waitSecs for a task."
+    },
+    {
+      "name": "nuthead_submit_ai_result",
+      "description": "Submits your answer to an AI task. It is validated like Nuthead's own AI output; on rejection fix it and submit again (3 tries). Shorten: result is one string of lines \"[S<n>] <text>\". Stills: result is {\"frames\":[{\"clipIndex\":n,\"matches\":[{\"sentenceId\":id,\"score\":0..1}]}]}."
+    },
+    {
+      "name": "nuthead_ai_fallback",
+      "description": "The remaining AI steps of this job go to the AI CLI linked in Nuthead instead of you."
+    },
+    {
+      "name": "nuthead_operation_result",
+      "description": "Result of a longer operation that returned an operationId (waits up to waitSecs)."
+    }
+  ],
+  "privacy_policies": [
+    "https://bewegtbild-bock.de/nuthead-ai/en/privacy/"
+  ]
+}

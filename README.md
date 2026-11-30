@@ -38,6 +38,16 @@ Or open the **[Nuthead AI installation page](https://bewegtbild-bock.de/nuthead-
 
 The current cask version and release details are maintained in the [Homebrew cask definition](https://github.com/bockmar06/homebrew-tap/blob/main/Casks/nuthead-ai.rb).
 
+## Model Context Protocol (MCP)
+
+Nuthead AI runs a local MCP server for talking-head rough cuts, B-roll matching and other video workflows. It requires an Apple Silicon Mac with macOS 26 or later.
+
+1. [Install Nuthead AI](https://bewegtbild-bock.de/nuthead-ai/installation/) in Applications and open it.
+2. Use the Nuthead AI connection that the app sets up in your client, or install the [MCP bundle](https://github.com/bockmar06/nuthead-ai/releases/tag/mcp-v8.0.22) in a client that supports MCPB.
+3. Restart the client if it was already open.
+
+See the [MCP setup guide](https://bewegtbild-bock.de/nuthead-ai/en/mcp/) and the [tool catalog](https://bewegtbild-bock.de/nuthead-ai/mcp/tools.json).
+
 ## Workflow Overview
 
 The start screen organizes workflows clearly by use case:

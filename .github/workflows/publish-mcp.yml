@@ -1,0 +1,39 @@
+name: Publish to MCP Registry
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Verify the release bundle
+        run: |
+          set -euo pipefail
+          bundle_url="$(jq -er '.packages[0].identifier' server.json)"
+          case "$bundle_url" in
+            https://github.com/bockmar06/nuthead-ai/releases/download/*/*.mcpb) ;;
+            *) echo "Expected a Nuthead AI release asset URL." >&2; exit 1 ;;
+          esac
+          bundle="$RUNNER_TEMP/nuthead-ai.mcpb"
+          curl --fail --location --silent --show-error --output "$bundle" "$bundle_url"
+          printf '%s  %s\n' "$(jq -er '.packages[0].fileSha256' server.json)" "$bundle" | sha256sum --check --status
+      - name: Download the verified MCP publisher
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/mcp-publisher.tar.gz"
+          curl --fail --location --silent --show-error --output "$archive" \
+            https://github.com/modelcontextprotocol/registry/releases/download/v1.8.21/mcp-publisher_linux_amd64.tar.gz
+          printf '%s  %s\n' ca2e5b24e8fc2718be4bb58ab086b39b7d60c79840c24b2057bc3f36d6ab2a59 "$archive" | sha256sum --check --status
+          tar -xzf "$archive" -C "$RUNNER_TEMP" mcp-publisher
+      - name: Validate and publish
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/mcp-publisher" validate server.json
+          "$RUNNER_TEMP/mcp-publisher" login github-oidc
+          "$RUNNER_TEMP/mcp-publisher" publish server.json
