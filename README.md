@@ -6,16 +6,27 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/bockmar06/nuthead-ai/releases">
-    <img alt="Latest Release" src="https://img.shields.io/github/v/release/bockmar06/nuthead-ai?color=1f2937&label=Release">
+  <a href="https://github.com/bockmar06/homebrew-tap/blob/main/Casks/nuthead-ai.rb">
+    <img alt="Homebrew version" src="https://img.shields.io/badge/Homebrew-v8.0.22-FBB040?logo=homebrew&logoColor=white">
   </a>
-  <a href="https://github.com/bockmar06/nuthead-ai">
-    <img alt="Platform" src="https://img.shields.io/badge/platform-macOS-1f2937">
+  <img alt="Platform: macOS Tahoe" src="https://img.shields.io/badge/platform-macOS%20Tahoe-1f2937?logo=apple&logoColor=white">
+  <a href="#workflows">
+    <img alt="6 video workflows" src="https://img.shields.io/badge/workflows-6%20video%20tools-c65a2a">
   </a>
-  <img alt="Workflows" src="https://img.shields.io/badge/workflows-ready-c65a2a">
 </p>
 
 Nuthead AI ist eine macOS-App für wiederholbare Videoproduktions-Workflows. Wähle einen vorgebauten Ablauf, füge deine Medien hinzu und lasse Nuthead AI die passenden Verarbeitungs-, Synchronisations- und Schnittschritte koordinieren.
+
+## Installation
+
+Installiere Nuthead AI über den Homebrew Tap:
+
+```sh
+brew tap bockmar06/tap
+brew install --cask nuthead-ai
+```
+
+Die aktuelle Cask-Version und Download-Informationen findest du in der [Homebrew-Cask-Definition](https://github.com/bockmar06/homebrew-tap/blob/main/Casks/nuthead-ai.rb). Die Version im README-Badge wird mit der Cask-Version aktualisiert.
 
 ## Workflow-Auswahl
 
@@ -130,18 +141,7 @@ Die Regeln bleiben gemeinsam mit dem Projekt gespeichert und können als persön
 
 ## Weitere Werkzeuge
 
-<table>
-<tr>
-<td width="25%" align="center"><strong>Video</strong></td>
-<td width="75%">
-
-**Video Compressor**
-
-Reduziert die Dateigröße von Material mit LUT- und Bildanpassungen und bereitet optimierte Footage-Ausgaben vor.
-
-</td>
-</tr>
-</table>
+**Video Compressor** reduziert die Dateigröße von Material mit LUT- und Bildanpassungen und bereitet optimierte Footage-Ausgaben vor.
 
 ## Ausgabe & Kompatibilität
 
@@ -153,15 +153,17 @@ Nuthead AI übernimmt Resolution, Bildrate und Farbraum aus dem Projekt oder lä
 - Mehrsprachige Eingaben
 - Mehrere lokale und externe Verarbeitungsoptionen
 
-## Releases
+## Updates & Releases
 
-Aktuelle Builds, Downloads und Versionshinweise:
+Die aktuelle App-Version wird über den Homebrew-Cask gepflegt. Installiere oder aktualisiere Nuthead AI mit:
 
-<p>
-  <a href="https://github.com/bockmar06/nuthead-ai/releases">
-    <strong>Neueste Releases ansehen →</strong>
-  </a>
-</p>
+```sh
+brew update
+brew upgrade --cask nuthead-ai
+```
+
+- [Aktuelle Cask-Version und Download](https://github.com/bockmar06/homebrew-tap/blob/main/Casks/nuthead-ai.rb)
+- [Homebrew Tap: Installationshinweise und MCP-Setup](https://github.com/bockmar06/homebrew-tap)
 
 ## Produktseite
 
