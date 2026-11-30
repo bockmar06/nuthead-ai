@@ -1,16 +1,16 @@
 # Nuthead AI
 
 <p align="center">
-  <strong>Automatisierte KI-Workflows für macOS.</strong><br>
-  Von Rohmaterial bis finalem Schnitt – lokal, schnell und kontrolliert.
+  <strong>Automated AI workflows for macOS.</strong><br>
+  From raw footage to final cut — local, fast, and under your control.
 </p>
 
 <p align="center">
-  <a href="https://bewegtbild-bock.de/nuthead-ai">
+  <a href="https://bewegtbild-bock.de/nuthead">
     <img alt="Nuthead AI Website" src="https://img.shields.io/badge/Website-Nuthead%20AI-c65a2a">
   </a>
-  <a href="https://bewegtbild-bock.de/nuthead-ai/downloads/files/nuthead-ai.dmg">
-    <img alt="Download Nuthead AI" src="https://img.shields.io/badge/Download-macOS-1f2937?logo=apple&logoColor=white">
+  <a href="https://bewegtbild-bock.de/nuthead-ai/installation/">
+    <img alt="Install Nuthead AI" src="https://img.shields.io/badge/Install-macOS-1f2937?logo=apple&logoColor=white">
   </a>
   <a href="https://github.com/bockmar06/homebrew-tap/blob/main/Casks/nuthead-ai.rb">
     <img alt="Homebrew version" src="https://img.shields.io/badge/Homebrew-v8.0.22-FBB040?logo=homebrew&logoColor=white">
@@ -19,33 +19,36 @@
 </p>
 
 <p align="center">
-  <a href="https://bewegtbild-bock.de/nuthead-ai.html">Website</a> 
+  <a href="https://bewegtbild-bock.de/nuthead">Product page</a> ·
+  <a href="https://bewegtbild-bock.de/nuthead-ai.html">Website</a> ·
+  <a href="https://bewegtbild-bock.de/nuthead-ai/installation/">Install Nuthead AI</a> ·
+  <a href="https://github.com/bockmar06/homebrew-tap">Homebrew &amp; MCP setup</a>
 </p>
 
-Nuthead AI ist eine macOS-App für wiederholbare Videoproduktions-Workflows. Wähle einen vorgebauten Ablauf, füge deine Medien hinzu und lasse Nuthead AI die passenden Verarbeitungs-, Synchronisations- und Schnittschritte koordinieren.
+Nuthead AI is a macOS application for repeatable video-production workflows. Choose a ready-made workflow, add your media, and let Nuthead AI coordinate the editing, synchronization, and processing steps.
 
 ## Installation
 
-Installiere Nuthead AI über Homebrew:
+Install Nuthead AI through Homebrew:
 
 ```sh
 brew tap bockmar06/tap
 brew install --cask nuthead-ai
 ```
 
-Oder lade die App direkt herunter: **[Nuthead AI für macOS herunterladen](https://bewegtbild-bock.de/nuthead-ai/download)**.
+Or open the **[Nuthead AI installation page](https://bewegtbild-bock.de/nuthead-ai/installation/)** for direct-download and setup instructions.
 
-Die aktuelle Cask-Version und Download-Informationen findest du in der [Homebrew-Cask-Definition](https://github.com/bockmar06/homebrew-tap/blob/main/Casks/nuthead-ai.rb).
+The current cask version and release details are maintained in the [Homebrew cask definition](https://github.com/bockmar06/homebrew-tap/blob/main/Casks/nuthead-ai.rb).
 
-## Workflow-Auswahl
+## Workflow Overview
 
-Die Startansicht gruppiert Workflows übersichtlich nach ihrem Einsatzzweck:
+The start screen organizes workflows clearly by use case:
 
 - **A-Roll – Trim Talking-Head & Voiceovers**
 - **B-Roll – Prepare Footage**
 - **More Tools**
 
-Jede Karte zeigt sofort, ob ein Workflow vollständig lokal läuft oder zusätzlich KI-Dienste verwendet. Screenshots werden ergänzt, sobald die Bilddateien im Repository unter `assets/` verfügbar sind.
+Each workflow card shows whether the process runs entirely locally or also uses AI services.
 
 ## Workflows
 
@@ -55,18 +58,18 @@ Jede Karte zeigt sofort, ob ein Workflow vollständig lokal läuft oder zusätzl
 
 ### Silence & Camera Sync Only
 
-Synchronisiert Kameraperspektiven über Pausen und Audiointervalle. Keine Übersetzungen, keine Untertitel – nur sauber synchronisierte Aufnahmen.
+Synchronizes camera angles using pauses and audio intervals. No translation and no captions — only cleanly synchronized footage.
 
-**100% lokal**
+**100% local**
 
 </td>
 <td width="50%">
 
 ### Scripted Talking-Head
 
-Entfernt Füllwörter, falsche Starts, Filterwort-Wiederholungen und Pausen. Gesprochenes Material wird auf eine saubere, verständliche Tonspur reduziert.
+Removes filler words, false starts, repeated filter words, and pauses. The spoken material is reduced to a clean, understandable audio track.
 
-**100% lokal**
+**100% local**
 
 </td>
 </tr>
@@ -75,18 +78,18 @@ Entfernt Füllwörter, falsche Starts, Filterwort-Wiederholungen und Pausen. Ges
 
 ### Any Talking-Head (Unscripted)
 
-Verarbeitet auch ungeplante Aufnahmen: erkennt längere Pausen, filtert unerwünschte Sequenzen und bereitet das Material für den Schnitt vor.
+Processes spontaneous recordings by detecting long pauses, unwanted sections, and repeated fragments before preparing the material for editing.
 
-**90% lokal · 10% online**
+**90% local · 10% online**
 
 </td>
 <td>
 
 ### Prepare B-Roll
 
-Sortiert Clips chronologisch, entfernt verwackeltes Material und erkennt starke Kamerabewegungen.
+Sorts clips chronologically, removes shaky footage, and detects strong camera movement.
 
-**100% lokal**
+**100% local**
 
 </td>
 </tr>
@@ -95,7 +98,7 @@ Sortiert Clips chronologisch, entfernt verwackeltes Material und erkennt starke 
 
 ### Prepare and synchronize B-Roll
 
-Ordnet vorbereitetes B-Roll-Material einem Projekt oder einer Audiodatei zu und legt es passend zum Zeitablauf zusammen.
+Places prepared B-Roll clips against a project or an audio file and aligns them with the intended timeline.
 
 **60% offline · 40% online**
 
@@ -103,77 +106,77 @@ Ordnet vorbereitetes B-Roll-Material einem Projekt oder einer Audiodatei zu und 
 </tr>
 </table>
 
-## Projekt konfigurieren
+## Configure a Project
 
-Nuthead AI zeigt für jeden Workflow genau die Inputs, Einstellungen und Ausgabeschritte, die für diesen Ablauf benötigt werden.
+Nuthead AI presents the inputs, settings, and output steps required for each workflow.
 
-### Medien importieren
+### Import Media
 
-- Hauptspur für das Primärvideo
-- Zusätzliche Kameraperspektiven oder B-Roll
-- Mehrere Formate pro Projekt
-- Übersichtliche Dauer- und Offset-Anzeige
+- Primary timeline for the main video
+- Additional camera angles or B-Roll
+- Multiple formats per project
+- Clear duration and offset information
 
-### Schnitteinstellungen
+### Editing Settings
 
-Passe Arbeitsweisen direkt an deinen Inhalt an:
+Adapt the workflow directly to your material:
 
-- Pausen in unterschiedlicher Stärke
-- Optionales Entfernen von Filterwörtern
-- Automatische oder manuelle Bearbeitung
-- Resolution, FPS und Farbraum
+- Pause reduction with different strengths
+- Optional removal of filler words
+- Automatic or manual processing
+- Resolution, FPS, and color space
 
-### KI-Optionen
+### AI Options
 
-Nuthead AI unterstützt unterschiedliche Sprachmodelle und Auswahlmöglichkeiten. Je nach Workflow kann die Ausführung lokal oder über einen verbundenen Dienst erfolgen.
+Nuthead AI supports multiple language models and processing choices. Depending on the workflow, execution can run locally or through a connected service.
 
 ## Prepare & Synchronize B-Roll
 
-Für komplexere Schnittabläufe stellt Nuthead AI LUT-Regeln zur Verfügung. Damit lassen sich Datei, Ordner oder Kamera automatisch einem passenden Look zuweisen.
+For more complex editing workflows, Nuthead AI provides LUT rules for automatically assigning a matching look based on files, folders, or cameras.
 
-### LUT-Regeln
+### LUT Rules
 
-LUT-Regeln werden von oben nach unten geprüft:
+LUT rules are checked from top to bottom:
 
-1. Auswahl der passenden Quelle
-2. Filter nach Ordner, Datei oder Kamera
-3. Zuordnung einer eigenen LUT
-4. Fallback-LUT bei keinem Treffer
+1. Select the matching source
+2. Filter by folder, filename, or camera
+3. Assign a custom LUT
+4. Use a fallback LUT when no rule matches
 
-Die Regeln bleiben gemeinsam mit dem Projekt gespeichert und können als persönlicher Standard wiederverwendet werden.
+Rules are stored with the project and can be reused as personal defaults.
 
-## Weitere Werkzeuge
+## Additional Tools
 
-**Video Compressor** reduziert die Dateigröße von Material mit LUT- und Bildanpassungen und bereitet optimierte Footage-Ausgaben vor.
+**Video Compressor** reduces file size with LUT and image adjustments and prepares optimized footage outputs.
 
-## Ausgabe & Kompatibilität
+## Output & Compatibility
 
-Nuthead AI übernimmt Resolution, Bildrate und Farbraum aus dem Projekt oder lässt die Einstellungen manuell konfigurieren.
+Nuthead AI can read resolution, frame rate, and color space from the project or let you configure those values manually.
 
-- Automatische 4K-, HD- und Quellauflösung
-- Frei wählbare FPS
-- Rec. 709 und weitere Farbräume
-- Mehrsprachige Eingaben
-- Mehrere lokale und externe Verarbeitungsoptionen
+- Automatic 4K, HD, and source resolution
+- Configurable FPS
+- Rec. 709 and additional color spaces
+- Multilingual input support
+- Multiple local and external processing options
 
 ## Updates
 
-Die aktuelle App-Version wird über den Homebrew-Cask gepflegt. Installiere oder aktualisiere Nuthead AI mit:
+The current app version is maintained through the Homebrew cask. Update Nuthead AI with:
 
 ```sh
 brew update
 brew upgrade --cask nuthead-ai
 ```
 
-- [Aktuelle Cask-Version und Download](https://github.com/bockmar06/homebrew-tap/blob/main/Casks/nuthead-ai.rb)
-- [Homebrew Tap: Installationshinweise und MCP-Setup](https://github.com/bockmar06/homebrew-tap)
-- [Direkter App-Download (.dmg)](https://bewegtbild-bock.de/nuthead-ai/downloads/files/nuthead-ai.dmg)
+- [Current cask version and release details](https://github.com/bockmar06/homebrew-tap/blob/main/Casks/nuthead-ai.rb)
+- [Homebrew tap: installation instructions and MCP setup](https://github.com/bockmar06/homebrew-tap)
+- [Nuthead AI installation page](https://bewegtbild-bock.de/nuthead-ai/installation/)
 
-## Mehr über Nuthead AI
+## Learn More
 
-- [Produktseite: bewegtbild-bock.de/nuthead](https://bewegtbild-bock.de/nuthead)
-- [Nuthead AI Website](https://bewegtbild-bock.de/nuthead-ai.html)
-- [Download Nuthead AI für macOS](https://bewegtbild-bock.de/nuthead-ai/downloads/files/nuthead-ai.dmg)
-- [Homebrew Tap und MCP-Setup](https://github.com/bockmar06/homebrew-tap)
+- [Nuthead AI product page](https://bewegtbild-bock.de/nuthead)
+- [Nuthead AI website](https://bewegtbild-bock.de/nuthead-ai.html)
+- [Install Nuthead AI for macOS](https://bewegtbild-bock.de/nuthead-ai/installation/)
+- [Homebrew tap and MCP setup](https://github.com/bockmar06/homebrew-tap)
 
 <p align="right"><em>Nuthead AI — more flow, less friction.</em></p>
