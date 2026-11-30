@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://bewegtbild-bock.de/nuthead">
+  <a href="https://bewegtbild-bock.de/nuthead-ai">
     <img alt="Nuthead AI Website" src="https://img.shields.io/badge/Website-Nuthead%20AI-c65a2a">
   </a>
   <a href="https://bewegtbild-bock.de/nuthead-ai/installation/">
@@ -19,10 +19,8 @@
 </p>
 
 <p align="center">
-  <a href="https://bewegtbild-bock.de/nuthead">Product page</a> ·
-  <a href="https://bewegtbild-bock.de/nuthead-ai.html">Website</a> ·
-  <a href="https://bewegtbild-bock.de/nuthead-ai/installation/">Install Nuthead AI</a> ·
-  <a href="https://github.com/bockmar06/homebrew-tap">Homebrew &amp; MCP setup</a>
+  <a href="https://bewegtbild-bock.de/nuthead-ai">Website</a> ·
+  <a href="https://bewegtbild-bock.de/nuthead-ai/installation/">Install Nuthead AI</a>
 </p>
 
 Nuthead AI is a macOS application for repeatable video-production workflows. Choose a ready-made workflow, add your media, and let Nuthead AI coordinate the editing, synchronization, and processing steps.
