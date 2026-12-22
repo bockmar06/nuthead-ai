@@ -37,7 +37,7 @@ Free for individuals and companies with up to **50 employees**.
 
 ## What's New in v8.3.0
 
-- **Integrated RAW & Photo Color Correction ([AutoLUT v4](https://github.com/bockmar06/autolut)):** The exact same culling, soft layer matting, sensor-aware pre-LUT denoising, monochrome luminance grain return, and neutral Color Correction engine as standalone **[Nuthead AI for Pictures](https://github.com/bockmar06/nuthead-ai-for-pictures)** is built right into Nuthead AI.
+- **Integrated RAW & Photo Color Correction ([AutoLUT v4](https://github.com/bockmar06/autolut)):** The exact same culling, soft layer matting, sensor-aware pre-LUT denoising, original monochrome luminance detail recovery (no synthetic grain), and neutral Color Correction engine as standalone **[Nuthead AI for Pictures](https://github.com/bockmar06/nuthead-ai-for-pictures)** is built right into Nuthead AI.
 - **Color Correction for Final Cut Pro (Beta):**
   - **Single Frame:** Drop or paste (`⌘V`) a Final Cut Pro viewer screenshot → neutral `Custom LUT` is copied straight to your clipboard (`⌥⌘V` in Final Cut Pro).
   - **Whole Project:** Provide an FCPXML/FCPXMLD plus rendered project video → Nuthead AI analyzes shots and scenes, applies harmonized neutral `Custom LUT` effects per shot, and outputs a new `.fcpxmld` alongside the original.
@@ -100,7 +100,7 @@ See the **[MCP Setup Guide](https://bewegtbild-bock.de/nuthead-ai/en/mcp/)** and
 
 ### RAW &amp; Photo Color Correction
 - Same engine as **[Nuthead AI for Pictures](https://github.com/bockmar06/nuthead-ai-for-pictures)**
-- 2-stage culling, horizon leveling, soft foreground/background layers, sensor-aware pre-LUT denoising, real monochrome grain return &amp; **[AutoLUT v4](https://github.com/bockmar06/autolut)** neutral Color Correction (100% local)
+- 2-stage culling, horizon leveling, soft foreground/background layers, sensor-aware pre-LUT denoising, original monochrome detail recovery &amp; **[AutoLUT v4](https://github.com/bockmar06/autolut)** neutral Color Correction (100% local)
 
 </td>
 <td width="50%">
